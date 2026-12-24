@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A Christmas for my Vandna zeee</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#1d1640;--plum:#4a2b6b;--pink:#ff9ec4;--gold:#ffd57a;--snow:#fff7fb;--pine:#2f7d62;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Quicksand,sans-serif;font-weight:500;color:var(--snow);background:linear-gradient(var(--night),var(--plum)) fixed;min-height:100vh;overflow-x:hidden}
+#sky{position:fixed;inset:0;pointer-events:none;z-index:5}
+.scene{display:none;min-height:100vh;min-height:100dvh;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:28px 18px;text-align:center}
+.scene.on{display:flex}
+h1,h2{font-family:'Great Vibes',cursive;font-weight:400;color:var(--gold);line-height:1.2}
+h1{font-size:3.2rem}h2{font-size:2.5rem}
+p.say{max-width:34ch;line-height:1.6;min-height:3.2em}
+button{font:700 1rem Quicksand,sans-serif;cursor:pointer}
+.btn{border:0;border-radius:40px;padding:14px 28px;background:var(--pink);color:var(--night)}
+.hide{visibility:hidden}
+svg{width:100%;max-width:360px;height:auto;touch-action:manipulation}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:380px}
+.chip{border:2px solid var(--pink);background:transparent;color:var(--snow);border-radius:30px;padding:10px 16px}
+.chip.done{background:var(--pink);color:var(--night)}
+.orn{cursor:pointer;transform-box:fill-box;transform-origin:50% 0;animation:sway 3s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.globe{cursor:pointer}
+.shake{animation:shake .6s}
+@keyframes shake{20%,60%{transform:translateX(-14px) rotate(-6deg)}40%,80%{transform:translateX(14px) rotate(6deg)}}
+.modal{position:fixed;inset:0;background:#120c2cee;z-index:10;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:22px;text-align:center}
+.modal.on{display:flex}
+.polaroid{background:var(--snow);color:var(--night);padding:12px;border-radius:6px;width:min(84vw,340px)}
+.polaroid img{width:100%;max-height:56vh;object-fit:contain;display:block}
+.polaroid p{padding:12px 4px 4px;font-weight:700}
+.paper{background:var(--snow);color:#3b2150;border-radius:10px;padding:26px 20px;max-width:520px;text-align:left;line-height:1.75;white-space:pre-wrap;min-height:50vh;width:100%}
+.big{font-size:5rem;animation:pop .5s}
+@keyframes pop{from{transform:scale(.2)}}
+.part{opacity:0;transition:opacity .8s}.part.on{opacity:1}
+#music{position:fixed;top:10px;right:10px;z-index:8;border:1px solid var(--gold);background:#1d1640cc;color:var(--gold);border-radius:20px;padding:6px 12px;display:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* royal velvet theme */
+:root{--night:#2a0512;--plum:#7a0f2e;--pink:#ffb3c7;--gold:#f6cf7a;--snow:#fff6e9}
+body{background:radial-gradient(ellipse at 50% 0,#a3163f 0,#5c0a24 45%,#22030f 100%) fixed}
+.scene.on{animation:enter .9s ease}
+@keyframes enter{from{opacity:0;transform:scale(.94)}}
+.scene::before{content:"";position:fixed;inset:34px 8px 8px;border:1px solid #f6cf7a99;border-radius:180px 180px 18px 18px;box-shadow:inset 0 0 0 5px #0000,inset 0 0 0 6px #f6cf7a44,inset 0 0 60px #f6cf7a22;pointer-events:none}
+h1,h2{background:linear-gradient(100deg,#b8862f,#fff1bd 30%,#d9a441 50%,#fff6d5 70%,#b8862f);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 4s linear infinite;padding:6px 10px;filter:drop-shadow(0 3px 8px #0008)}
+h1{font-size:3.6rem}h2{font-size:2.9rem}
+@keyframes foil{to{background-position:-250% 0}}
+.btn{background:linear-gradient(180deg,#ffe9ad,#d9a441);color:#4a0719;box-shadow:0 0 22px #f6cf7a88,inset 0 1px 0 #fff}
+.chip{border:1px solid var(--gold);background:#ffffff12;box-shadow:inset 0 0 14px #f6cf7a33}
+.chip.done{background:linear-gradient(#ffe9ad,#d9a441);color:#4a0719}
+.scene>svg{filter:drop-shadow(0 0 26px #f6cf7a55)}
+#gift{animation:float 3s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-14px)}}
+.paper{background:radial-gradient(#fffaf0,#f7e3bd);color:#4a0719;border:6px double #b8862f;box-shadow:0 0 40px #f6cf7a66;font-size:1.05rem}
+.polaroid{border:5px solid #d9a441;box-shadow:0 0 50px #f6cf7aaa}
+.modal{background:#1c020cf2}
+svg [fill="#ff9ec4"]{fill:url(#rose)}
+svg [fill="#ffd57a"]{fill:url(#gold)}
+svg [fill="#2f7d62"]{fill:url(#pine)}
+.twinkle{animation:tw 1.4s ease-in-out infinite alternate}
+@keyframes tw{to{opacity:.2}}
+#lights{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-around;border-top:2px solid #1f5b45;z-index:6;pointer-events:none}
+#lights i{width:10px;height:15px;border-radius:50%;margin-top:3px;background:currentColor;box-shadow:0 0 12px 4px currentColor}
+.curtain{position:fixed;top:0;bottom:0;width:51%;z-index:20;background:repeating-linear-gradient(90deg,#4d0519 0,#a11238 24px,#4d0519 48px);transition:transform 1.8s ease-in-out;box-shadow:0 0 30px #000a}
+#cl{left:0;border-right:3px solid var(--gold)}#cr{right:0;border-left:3px solid var(--gold)}
+#open{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:21;white-space:nowrap}
+.opened #cl{transform:translateX(-105%)}.opened #cr{transform:translateX(105%)}.opened #open{display:none}
+#music{top:36px}
+.big-art{max-width:520px;width:calc(100% + 16px)}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:lick .45s ease-in-out infinite alternate}
+@keyframes lick{to{transform:scale(.92,1.1) skewX(4deg)}}
+
+/* aurora winter theme */
+:root{--night:#06132b;--plum:#123a63;--pink:#ffc4e1;--gold:#dff6ff;--snow:#f4fbff}
+body{background:linear-gradient(#040a1c,#0b2347 55%,#17496b) fixed}
+body::before,body::after{content:"";position:fixed;left:-30%;right:-30%;top:-10%;height:60%;pointer-events:none;background:radial-gradient(ellipse at 30% 40%,#35f2b055,transparent 60%),radial-gradient(ellipse at 70% 55%,#a76bff55,transparent 60%);filter:blur(30px);animation:aurora 9s ease-in-out infinite alternate}
+body::after{top:20%;animation-delay:-5s;opacity:.6}
+@keyframes aurora{to{transform:translateX(18%) skewY(7deg) scaleY(1.3)}}
+.scene{position:relative;z-index:1}
+.scene::before{border-color:#bfe9ff66;border-radius:28px;box-shadow:inset 0 0 50px #7fe7ff33}
+h1,h2{background-image:linear-gradient(100deg,#9fe8ff,#fff 30%,#d8b4ff 50%,#fff 70%,#9fe8ff)}
+.btn,.chip.done{background:linear-gradient(180deg,#fff,#a9dcff);color:#08203f;box-shadow:0 0 22px #8fd8ff99}
+.chip{border-color:#bfe9ff;box-shadow:inset 0 0 14px #8fd8ff44}
+.curtain{background:repeating-linear-gradient(90deg,#071634 0,#1d4a80 24px,#071634 48px)}
+.paper{background:radial-gradient(#fff,#e3f1ff);color:#122a4f;border:6px double #6fa8d8;box-shadow:0 0 40px #8fd8ff77}
+.polaroid{border-color:#bfe9ff;box-shadow:0 0 50px #8fd8ffaa}
+.modal{background:#030a1cf2}
+video{width:min(92vw,420px);max-height:66vh;border-radius:18px;border:3px solid #bfe9ff;box-shadow:0 0 45px #8fd8ff88;background:#000}
+#stage{width:min(92vw,440px);min-height:200px;display:flex;flex-direction:column;justify-content:center;gap:8px;border-radius:24px;background:#ffffff14;border:1px solid #bfe9ff88;box-shadow:0 0 40px #a76bff66;padding:18px}
+#stage b{font-size:2rem;line-height:1.5;animation:pop .5s}
+#stage em{font:2.2rem 'Great Vibes',cursive;color:var(--pink)}
+#lname,#lcount{opacity:.75}
+#wall{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:620px}
+#wall span{padding:8px 12px;border-radius:20px;background:#ffffff14;border:1px solid #bfe9ff44;animation:enter .6s backwards}
+</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs><radialGradient id="rose" cx=".35" cy=".3" r=".9"><stop stop-color="#ffd9e4"/><stop offset="1" stop-color="#d63b6a"/></radialGradient><radialGradient id="gold" cx=".35" cy=".3" r=".9"><stop stop-color="#fff6cf"/><stop offset="1" stop-color="#c98f2b"/></radialGradient><radialGradient id="pine" cx=".35" cy=".3" r=".9"><stop stop-color="#3fa67c"/><stop offset="1" stop-color="#0d4433"/></radialGradient></defs></svg>
+<div id="lights"></div><div class="curtain" id="cl"></div><div class="curtain" id="cr"></div>
+<button class="btn" id="open">Open, my princess</button>
+<canvas id="sky"></canvas>
+<button id="music">Play our song</button>
+
+<section class="scene on" id="s0">
+  <h1>Merry Christmas,<br>my Vandna zeee</h1>
+  <p class="say" data-say="I made you a whole Christmas. Open it slowly, it's all yours. 💞"></p>
+  <svg viewBox="0 0 200 190" class="globe" id="gift" role="button" tabindex="0" aria-label="Open your present">
+    <rect x="40" y="80" width="120" height="95" rx="8" fill="#ff9ec4"/><rect x="30" y="60" width="140" height="30" rx="6" fill="#ffb9d5"/>
+    <rect x="88" y="60" width="24" height="115" fill="#ffd57a"/>
+    <path d="M100 60C60 10 40 60 100 60C160 60 140 10 100 60" fill="none" stroke="#ffd57a" stroke-width="10"/>
+  </svg>
+  <p>Tap your present</p>
+</section>
+
+<section class="scene" id="s1">
+  <h2>Build our Christmas</h2>
+  <p class="say" data-say="It's a little dark without you. Light it up for me?"></p>
+  <svg class="big-art" viewBox="0 0 360 340" id="room"><defs><pattern id="brick" width="40" height="24" patternUnits="userSpaceOnUse"><rect width="40" height="24" fill="#3d1a14"/><rect x="1" y="1" width="38" height="10" rx="1" fill="#9c4a33"/><rect x="-19" y="13" width="38" height="10" rx="1" fill="#87392a"/><rect x="21" y="13" width="38" height="10" rx="1" fill="#a8533a"/></pattern><radialGradient id="glow"><stop stop-color="#ffb347" stop-opacity=".75"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient></defs><rect width="360" height="340" rx="16" fill="#2b0d18"/><rect x="8" y="60" width="54" height="100" rx="27" fill="#14204a" stroke="#d9b98a" stroke-width="5"/><path d="M35 62v96M10 112h50" stroke="#d9b98a" stroke-width="3"/><g class="part" id="pmoon"><circle cx="46" cy="86" r="9" fill="#fff3c4"/><g fill="#fff"><circle cx="20" cy="95" r="2"/><circle cx="27" cy="132" r="3"/><circle cx="50" cy="141" r="2"/><circle cx="44" cy="122" r="1.5"/></g></g><rect x="96" width="132" height="140" fill="url(#brick)"/><rect x="72" y="140" width="180" height="162" fill="url(#brick)"/><path d="M108 300v-78q54-55 108 0v78z" fill="#0d0503" stroke="#4a2a1e" stroke-width="7"/><g class="part" id="pfire"><ellipse cx="162" cy="270" rx="150" ry="115" fill="url(#glow)" class="flame"/><path class="flame" style="animation-duration:0.5s" d="M130 285C112 250 145 240 140 212C165 232 160 245 170 228C175 210 168 202 172 190C205 225 210 260 194 285Z" fill="#e8461c"/><path class="flame" style="animation-duration:0.37s" d="M141 285C130 260 155 250 153 232C166 245 165 255 176 236C195 255 192 272 184 285Z" fill="#ff8a1f"/><path class="flame" style="animation-duration:0.29s" d="M151 285C146 268 162 265 163 250C178 265 178 278 172 285Z" fill="#ffe27a"/></g><g stroke="#5a2f18" stroke-width="13" stroke-linecap="round"><path d="M128 280L196 294M196 280L128 294"/></g><rect x="60" y="134" width="204" height="14" rx="3" fill="#5b3420"/><rect x="66" y="148" width="192" height="5" fill="#3f2316"/><rect x="62" y="300" width="200" height="12" fill="#77706c"/><rect x="82" y="108" width="8" height="28" fill="#fff1d0"/><ellipse class="flame" cx="86" cy="100" rx="4" ry="8" fill="#ffb838"/><rect x="234" y="108" width="8" height="28" fill="#fff1d0"/><ellipse class="flame" cx="238" cy="100" rx="4" ry="8" fill="#ffb838"/><path d="M84 150h18v30q0 4 4 6l8 4q6 10-6 12q-20 2-24-12z" fill="#b3122f"/><rect x="82" y="146" width="22" height="9" rx="3" fill="#fff6e9"/><path d="M214 150h18v30q0 4 4 6l8 4q6 10-6 12q-20 2-24-12z" fill="#1f6b4c"/><rect x="212" y="146" width="22" height="9" rx="3" fill="#fff6e9"/><path d="M66 140q24 20 48 2q24 20 48 2q24 20 48 2q24 20 48-4" fill="none" stroke="#1d5c41" stroke-width="10" stroke-linecap="round" stroke-dasharray="3 4"/><rect y="312" width="360" height="28" fill="#4a2417"/><g class="part" id="ptree"></g><path class="part" id="pstar" d="M308 68l6 13 14 2-10 10 3 14-13-7-13 7 3-14-10-10 14-2z" fill="#ffd57a"/></svg>
+  <div class="row" id="build">
+    <button class="chip" data-p="pfire">Light the fire</button><button class="chip" data-p="pmoon">Let it snow</button><button class="chip" data-p="ptree">Bring the tree</button><button class="chip" data-p="pstar">Add the star</button>
+  </div>
+  <button class="btn next hide">Decorate it with us</button>
+</section>
+
+<section class="scene" id="s2">
+  <h2>Our memory tree</h2>
+  <p class="say" data-say="Seven ornaments, seven little pieces of us. Tap every one."></p>
+  <svg class="big-art" viewBox="0 0 360 450" id="tree">
+    <path d="M180 4l9 20 22 3-16 15 4 22-19-11-19 11 4-22-16-15 22-3z" fill="#ffd57a"/>
+  </svg>
+  <p id="count">0 of 7 opened</p>
+  <button class="btn next hide">Watch our little movie</button>
+</section>
+
+<section class="scene" id="sv">
+  <h2>Our little movie</h2>
+  <p class="say" data-say="I made this one just for you. Press play."></p>
+  <video id="vid" src="https://raw.githubusercontent.com/Adiirx/Xmass/main/VID-20261224-WA0025.mp4" controls playsinline preload="metadata"></video>
+  <button class="btn next">Shake my snow globe</button>
+</section>
+
+<section class="scene" id="s3">
+  <h2>Our snow globe</h2>
+  <p class="say" id="globeText" data-say="Tap the globe to shake it."></p>
+  <svg viewBox="0 0 240 280" class="globe" id="globe" role="button" tabindex="0" aria-label="Shake the snow globe">
+    <circle cx="120" cy="120" r="108" fill="#33407f" stroke="#cfe4ff" stroke-width="5"/>
+    <ellipse cx="120" cy="195" rx="78" ry="22" fill="#fff7fb"/>
+    <g id="pals"></g>
+    <path d="M55 75q15-35 50-45" stroke="#fff" stroke-width="8" fill="none" opacity=".5" stroke-linecap="round"/>
+    <path d="M55 215h130l18 50H37z" fill="#ff9ec4"/>
+  </svg>
+  <button class="btn next hide">Go to Santa's post office</button>
+</section>
+
+<section class="scene" id="s4">
+  <h2>Santa's post office</h2>
+  <p class="say" data-say="Santa has a file on you. I may have filled it in myself. Open every parcel."></p>
+  <div class="row" id="parcels"></div>
+  <p id="parcelOut" style="max-width:32ch;line-height:1.6;min-height:11em"></p>
+  <button class="btn next hide">Make our gingerbread home</button>
+</section>
+
+<section class="scene" id="s5">
+  <h2>Our little home</h2>
+  <p class="say" id="homeText" data-say="Build it with me, one piece at a time."></p>
+  <svg viewBox="0 0 300 250">
+    <rect y="220" width="300" height="30" rx="10" fill="#fff7fb"/>
+    <rect class="part" id="h0" x="60" y="110" width="180" height="115" fill="#b97843"/>
+    <path class="part" id="h1" d="M40 118L150 35l110 83q-15 14-30 0q-20 14-40 0q-20 14-40 0q-20 14-40 0q-20 14-40 0q-15 14-30 0z" fill="#fff7fb"/>
+    <path class="part" id="h2" d="M128 225v-50q22-28 44 0v50z" fill="#ff9ec4"/>
+    <g class="part" id="h3" fill="#ffd57a" stroke="#fff7fb" stroke-width="5"><rect x="76" y="140" width="36" height="36"/><rect x="188" y="140" width="36" height="36"/></g>
+    <path class="part" id="h4" d="M150 98c-30-20-12-42 0-24c12-18 30 4 0 24" fill="#ff5f9e"/>
+  </svg>
+  <button class="btn" id="piece">Add the walls</button>
+  <button class="btn next hide">Read your letter</button>
+</section>
+
+<section class="scene" id="s6">
+  <h2>A letter for you</h2>
+  <div class="paper" id="paper"></div>
+  <button class="chip" id="skip">Show the whole letter</button>
+  <button class="btn next hide">Say it in every language</button>
+</section>
+
+<section class="scene" id="sl">
+  <h2>I loveee you so much,<br>my Vandna zeee</h2>
+  <p class="say" data-say="One language could never be enough for you."></p>
+  <div id="stage"><b id="phrase"></b><span id="lname"></span><em>my Vandna zeee</em></div>
+  <p id="lcount"></p>
+  <div id="wall"></div>
+  <button class="btn next">One last thing</button>
+</section>
+
+<section class="scene" id="s7">
+  <h1>Merry Christmas,<br>my love</h1>
+  <p class="say" data-say="Of every light tonight, you're still my favourite one. I love you, Vandna zeee. 💞"></p>
+  <div class="big">💚✨🥰</div>
+  <button class="btn" onclick="location.reload()">Live it again</button>
+</section>
+
+<div class="modal" id="modal"><div class="polaroid"><img id="mImg" alt="Our memory"><div id="mEmpty" class="big" hidden>💞</div><p id="mCap"></p></div><button class="btn" id="mClose">Hang it back</button></div>
+
+<script>
+/* ========= ADI: PASTE YOUR RAW LINKS HERE ========= */
+const SONG = "";            // raw mp3 link of your song
+const PHOTOS = [
+  ["https://raw.githubusercontent.com/Adiirx/Xmass/main/IMG-20261222-WA0009.jpg", "My favourite picture of us starts right here"],
+  ["https://raw.githubusercontent.com/Adiirx/Xmass/main/IMG-20261222-WA0010.jpg", "Us, looking at each other. My whole world in one glance"],
+  ["https://raw.githubusercontent.com/Adiirx/Xmass/main/IMG-20261223-WA0007.jpg", "That cute smile. I'm gone every single time"],
+  ["https://raw.githubusercontent.com/Adiirx/Xmass/main/IMG-20261224-WA0017.jpg", "You asleep on my shoulder. Stay there forever"],
+  ["https://raw.githubusercontent.com/Adiirx/Xmass/main/IMG-20261224-WA0021.jpg", "When we look at each other, everything goes quiet"],
+  ["https://raw.githubusercontent.com/Adiirx/Xmass/main/IMG-20261224-WA0023.jpg", "That smile again. I'll never get enough"],
+  ["https://raw.githubusercontent.com/Adiirx/Xmass/main/IMG-20261224-WA0022.jpg", "A kiss on your forehead, my safest promise"]
+];
+/* ================================================== */
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+
+// typing effect
+function type(el, text, speed = 28, done) {
+  clearInterval(el.t);
+  const chars = Array.from(text);
+  let i = 0;
+  el.textContent = "";
+  el.t = setInterval(() => {
+    el.textContent += chars[i++] || "";
+    if (i >= chars.length) { clearInterval(el.t); done && done(); }
+  }, speed);
+}
+
+// scenes
+let now = 0;
+function go(n) {
+  now = n;
+  $$(".scene").forEach((s, i) => s.classList.toggle("on", i === n));
+  window.scrollTo(0, 0);
+  const sc = $$(".scene")[n], p = sc.querySelector("p[data-say]");
+  if (p) type(p, p.dataset.say);
+  if (sc.id === "s6") writeLetter();
+  pages(sc.id);
+}
+const show = n => $("#s" + n + " .next").classList.remove("hide");
+$$(".next").forEach(b => b.onclick = () => go(now + 1));
+const tapKey = (el, fn) => { el.onclick = fn; el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") fn(); }; };
+
+// music and chimes
+let song, actx;
+const mb = $("#music");
+function toggleSong() {
+  if (song.paused) song.play().then(() => mb.textContent = "Pause song").catch(() => {});
+  else { song.pause(); mb.textContent = "Play our song"; }
+}
+if (SONG) { song = new Audio(SONG); song.loop = true; mb.style.display = "block"; mb.onclick = toggleSong; }
+function chime() {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    [880, 1320].forEach((f, i) => {
+      const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + i * .1;
+      o.frequency.value = f;
+      g.gain.setValueAtTime(.07, t);
+      g.gain.exponentialRampToValueAtTime(.001, t + .5);
+      o.connect(g).connect(actx.destination);
+      o.start(t); o.stop(t + .5);
+    });
+  } catch (e) {}
+}
+
+tapKey($("#gift"), () => { chime(); if (song && song.paused) toggleSong(); go(1); });
+
+// build the room
+let built = 0;
+$$("#build button").forEach(b => b.onclick = () => {
+  if (b.classList.contains("done")) return;
+  b.classList.add("done"); chime();
+  $("#" + b.dataset.p).classList.add("on");
+  if (b.dataset.p === "pmoon") flakes = 160;
+  if (++built === 4) show(1);
+});
+
+// photo tree
+const NS = "http://www.w3.org/2000/svg";
+function make(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  parent.appendChild(e);
+  return e;
+}
+const spots = [[180,105],[145,185],[220,190],[115,270],[195,250],[260,305],[90,348],[190,350]].slice(0, 7);
+const seen = new Set();
+spots.forEach(([x, y], i) => {
+  const g = make("g", { class: "orn", tabindex: 0, role: "button", "aria-label": "Photo " + (i + 1) }, $("#tree"));
+  g.style.animationDelay = (i * -.4) + "s";
+  make("path", { d: `M${x} ${y-36}V${y-24}`, stroke: "#ffd57a", "stroke-width": 3 }, g);
+  const clip = make("clipPath", { id: "c" + i }, g);
+  make("circle", { cx: x, cy: y, r: 25 }, clip);
+  make("circle", { cx: x, cy: y, r: 27, fill: "#ff9ec4", stroke: "#ffd57a", "stroke-width": 4 }, g);
+  const heart = make("text", { x, y: y + 8, "text-anchor": "middle", "font-size": 24 }, g);
+  heart.textContent = "💞";
+  if (PHOTOS[i][0]) {
+    const im = make("image", { href: PHOTOS[i][0], x: x - 25, y: y - 25, width: 50, height: 50, preserveAspectRatio: "xMidYMid slice", "clip-path": `url(#c${i})` }, g);
+    im.addEventListener("error", () => im.remove());
+  }
+  tapKey(g, () => {
+    chime();
+    const [url, cap] = PHOTOS[i], img = $("#mImg");
+    img.hidden = !url; $("#mEmpty").hidden = !!url;
+    img.onerror = () => { img.hidden = true; $("#mEmpty").hidden = false; };
+    if (url) img.src = url;
+    $("#modal").classList.add("on");
+    type($("#mCap"), cap);
+    seen.add(i);
+    $("#count").textContent = seen.size + " of 7 opened";
+  });
+});
+$("#mClose").onclick = () => { $("#modal").classList.remove("on"); if (seen.size === 7) show(2); };
+
+// snow globe
+const person = (x, c) => `<circle cx="${x}" cy="140" r="15" fill="#ffd9bd"/><path d="M${x-18} 195l18-42 18 42z" fill="${c}"/>`;
+const heartAt = y => `<path d="M120 ${y}c-30-20-12-42 0-24c12-18 30 4 0 24" fill="#ff5f9e"/>`;
+const globeScenes = [
+  [person(80,"#ff9ec4") + person(160,"#2f7d62"), "Two people, a little far apart. I don't like that."],
+  [person(103,"#ff9ec4") + person(137,"#2f7d62"), "Better. This is where I want to be, right beside you."],
+  [person(105,"#ff9ec4") + person(135,"#2f7d62") + heartAt(105), "Every shake, every season, I still pick you."]
+];
+let shakes = 0, shaking = false;
+$("#pals").innerHTML = globeScenes[0][0];
+tapKey($("#globe"), () => {
+  if (shaking) return;
+  shaking = true; chime();
+  const g = $("#globe"); g.classList.add("shake"); flakes = 320;
+  setTimeout(() => {
+    g.classList.remove("shake"); flakes = 160; shaking = false;
+    const s = globeScenes[shakes % 3];
+    $("#pals").innerHTML = s[0];
+    type($("#globeText"), s[1]);
+    if (++shakes >= 3) show(3);
+  }, 600);
+});
+
+// parcels
+const parcels = [
+  ["Your file", "Name: Vandna zeee. Verdict: a little naughty, very nice, and completely loved."],
+  ["A hug", "🤗 Wrapping you up tight. No letting go until you smile."],
+  ["A kiss", "😘 One on your forehead, one on your nose, and one saved for when I see you."],
+  ["Warmth", "☕ A warm blanket, something tasty cooked by me, and all your little stories."],
+  ["A coupon", "🎟️ Good for one day of princess treatment from me. It never expires."]
+];
+const opened = new Set();
+parcels.forEach(([name, msg], i) => {
+  const b = document.createElement("button");
+  b.className = "chip"; b.textContent = "🎁 " + name;
+  b.onclick = () => {
+    chime(); b.classList.add("done"); opened.add(i);
+    type($("#parcelOut"), msg);
+    if (opened.size === parcels.length) show(4);
+  };
+  $("#parcels").appendChild(b);
+});
+
+// gingerbread home
+const steps = [
+  ["Add the roof", "Walls, so you always have somewhere safe."],
+  ["Add the door", "A roof, so no storm reaches you alone."],
+  ["Light the windows", "A door that is always open for you."],
+  ["Add the last piece", "Warm lights, waiting for you to come home."],
+  ["", "And your name on it. To me, home is you."]
+];
+let step = 0;
+$("#piece").onclick = () => {
+  chime();
+  $("#h" + step).classList.add("on");
+  const [label, line] = steps[step++];
+  type($("#homeText"), line);
+  if (step < 5) $("#piece").textContent = label;
+  else { $("#piece").style.display = "none"; show(5); }
+};
+
+// letter
+const LETTER = `My dearest my vandna zee my lovely princess
+
+I want to be with you until the oceans run dry and the stars forget how to shine. I want to keep looking at your smile until the sun rises from the south, and even then, I don't think I would ever get tired of looking at you.
+
+I want to be there for your laughter, but I want to be there for your tears just as much. I want to hold your hand on the days when you feel like the whole world is against you, and remind you that you don't have to fight every battle alone. I want to love you on the days when you find yourself difficult to love, especially when you cannot see the beautiful person that I see in you.
+
+In the quietest moments, I want to be the one who peels the apples you eat, remembers the little things you like, cooks for you when you're hungry, fixes your hair when it gets messy and listens to all the little stories you have to tell. I want the ordinary days with you, because somehow, even the most ordinary things become extraordinary when they're shared with you.
+
+I know life isn't always going to be gentle with you, my love. There will be days when you feel exhausted, when your thoughts become too loud and when you question whether you're enough. But I hope you never mistake those difficult days for being unworthy of love. You never have to be happy all the time to be loved by me. You never have to pretend, hide your feelings or apologise for being human.
+
+To the rest of the world, a home might simply be a building designed by an architect, with walls, windows and a roof. But to me, home is a feeling, and somehow, that feeling has always had your name on it.
+
+I don't know what the universe had planned when our paths crossed, but I know that meeting you has given me something I never want to take for granted. I don't promise that I can make every sadness disappear or protect you from every difficult thing in life. But I promise that I want to keep trying to make your world a little softer, your days a little warmer and your heart a little less lonely.
+
+And if I could, I would be the softest sand beneath your feet, so that even the longest journeys never hurt you.
+
+I love you, my Vandna Zee. Not just for the person you are when you're smiling, but for every little part of you that you sometimes struggle to accept yourself. I hope you never forget that you are someone's favourite person, someone's safest place and someone who is loved far more deeply than words could ever explain.
+
+Always yours.`;
+function writeLetter() { type($("#paper"), LETTER, 30, () => show(6)); }
+$("#skip").onclick = () => { clearInterval($("#paper").t); $("#paper").textContent = LETTER; show(6); };
+
+// falling snow
+const cv = $("#sky"), cx = cv.getContext("2d");
+let flakes = 40, list = [];
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function size() { cv.width = innerWidth; cv.height = innerHeight; }
+size(); addEventListener("resize", size);
+function snow() {
+  cx.clearRect(0, 0, cv.width, cv.height);
+  while (list.length < flakes) list.push({ x: Math.random() * cv.width, y: Math.random() * cv.height, r: Math.random() * 2.5 + .8, v: Math.random() + .4 });
+  list.length = flakes;
+  cx.fillStyle = "rgba(255,247,251,.75)";
+  for (const f of list) {
+    f.y += f.v; f.x += Math.sin(f.y / 40) * .4;
+    if (f.y > cv.height) { f.y = -5; f.x = Math.random() * cv.width; }
+    cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 7); cx.fill();
+  }
+  if (!still) requestAnimationFrame(snow);
+}
+snow();
+
+// languages page and movie page
+const LANGS = `English|I love you;Hindi|मैं तुमसे प्यार करता हूँ;Urdu|میں تم سے پیار کرتا ہوں;Punjabi|ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ;Bengali|আমি তোমাকে ভালোবাসি;Gujarati|હું તને પ્રેમ કરું છું;Marathi|माझं तुझ्यावर प्रेम आहे;Tamil|நான் உன்னை காதலிக்கிறேன்;Telugu|నేను నిన్ను ప్రేమిస్తున్నాను;Kannada|ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ;Malayalam|ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു;Odia|ମୁଁ ତୁମକୁ ଭଲ ପାଏ;Assamese|মই তোমাক ভাল পাওঁ;Nepali|म तिमीलाई माया गर्छु;Sinhala|මම ඔයාට ආදරෙයි;Sanskrit|त्वयि स्निह्यामि;Sindhi|مان توکي پيار ڪريان ٿو;Kashmiri|بہٕ چھُس ژےٚ مایہ کران;Konkani|हांव तुजो मोग करतां;Maithili|हम अहाँ सँ प्रेम करैत छी;Bhojpuri|हम तोहसे प्यार करीले;Pashto|زه تا سره مینه لرم;Persian|دوستت دارم;Arabic|أحبك;Hebrew|אני אוהב אותך;Turkish|Seni seviyorum;Azerbaijani|Mən səni sevirəm;Uzbek|Men seni sevaman;Kazakh|Мен сені жақсы көремін;Kyrgyz|Мен сени сүйөм;Turkmen|Men seni söýýärin;Tatar|Мин сине яратам;Tajik|Ман туро дӯст медорам;Kurdish|Ez te hez dikim;Armenian|Ես քեզ սիրում եմ;Georgian|მე შენ მიყვარხარ;Russian|Я тебя люблю;Ukrainian|Я тебе кохаю;Belarusian|Я цябе кахаю;Polish|Kocham cię;Czech|Miluji tě;Slovak|Ľúbim ťa;Slovene|Ljubim te;Croatian|Volim te;Serbian|Волим те;Bosnian|Volim te;Macedonian|Те сакам;Bulgarian|Обичам те;Romanian|Te iubesc;Hungarian|Szeretlek;Greek|Σ' αγαπώ;Albanian|Të dua;Italian|Ti amo;Spanish|Te amo;Portuguese|Eu te amo;French|Je t'aime;Catalan|T'estimo;Galician|Quérote;Basque|Maite zaitut;Corsican|Ti tengu caru;German|Ich liebe dich;Dutch|Ik hou van jou;Afrikaans|Ek is lief vir jou;Frisian|Ik hâld fan dy;Luxembourgish|Ech hunn dech gär;Yiddish|איך האָב דיך ליב;Swedish|Jag älskar dig;Norwegian|Jeg elsker deg;Danish|Jeg elsker dig;Icelandic|Ég elska þig;Faroese|Eg elski teg;Finnish|Rakastan sinua;Estonian|Ma armastan sind;Latvian|Es tevi mīlu;Lithuanian|Aš tave myliu;Irish|Is breá liom tú;Scottish Gaelic|Tha gaol agam ort;Welsh|Rwy'n dy garu di;Breton|Da garout a ran;Maltese|Inħobbok;Latin|Te amo;Esperanto|Mi amas vin;Chinese|我爱你;Cantonese|我愛你;Japanese|愛してる;Korean|사랑해;Mongolian|Би чамд хайртай;Tibetan|ང་ཁྱོད་ལ་དགའ།;Thai|ฉันรักคุณ;Lao|ຂ້ອຍຮັກເຈົ້າ;Khmer|ខ្ញុំស្រលាញ់អ្នក;Burmese|မင်းကိုချစ်တယ်;Vietnamese|Anh yêu em;Indonesian|Aku cinta kamu;Malay|Saya sayang awak;Javanese|Aku tresna sliramu;Sundanese|Abdi bogoh ka anjeun;Filipino|Mahal kita;Cebuano|Gihigugma tika;Hawaiian|Aloha au iā ʻoe;Maori|Kei te aroha au i a koe;Samoan|Ou te alofa ia te oe;Tongan|ʻOku ou ʻofa atu;Fijian|Au lomani iko;Swahili|Nakupenda;Zulu|Ngiyakuthanda;Xhosa|Ndiyakuthanda;Sesotho|Kea u rata;Setswana|Ke a go rata;Shona|Ndinokuda;Chichewa|Ndimakukonda;Kinyarwanda|Ndagukunda;Kirundi|Ndagukunda;Luganda|Nkwagala;Lingala|Nalingi yo;Yoruba|Mo nífẹ̀ẹ́ rẹ;Igbo|A hụrụ m gị n'anya;Hausa|Ina son ki;Amharic|እወድሻለሁ;Somali|Waan ku jeclahay;Oromo|Sin jaalladha;Wolof|Dama la nob;Malagasy|Tiako ianao;Haitian Creole|Mwen renmen ou;Quechua|Kuyayki;Guarani|Rohayhu`.split(";").map(x => x.split("|"));
+let lt, li = 0, resume = false;
+function speak() {
+  const [name, text] = LANGS[li];
+  const b = $("#phrase"), nb = b.cloneNode();
+  nb.textContent = text; nb.dir = "auto"; b.replaceWith(nb);
+  $("#lname").textContent = name;
+  $("#lcount").textContent = (li + 1) + " of " + LANGS.length + " ways to say I love you";
+  li = (li + 1) % LANGS.length;
+}
+LANGS.forEach(([name, text], i) => {
+  const c = document.createElement("span");
+  c.textContent = text; c.title = name; c.dir = "auto";
+  c.style.animationDelay = (i % 30) * .04 + "s";
+  $("#wall").appendChild(c);
+});
+const vid = $("#vid");
+vid.addEventListener("play", () => { if (song && !song.paused) { toggleSong(); resume = true; } });
+function pages(id) {
+  clearInterval(lt);
+  if (id === "sl") { speak(); lt = setInterval(speak, 1400); }
+  if (id !== "sv") { vid.pause(); if (resume) { resume = false; toggleSong(); } }
+}
+
+// lights, curtains, gold sparkles, fireworks
+const COL = ["#ffd57a", "#ff7aa8", "#9fe8c4", "#fff6e9"];
+for (let i = 0; i < 14; i++) {
+  const l = document.createElement("i");
+  l.className = "twinkle"; l.style.color = COL[i % 4]; l.style.animationDelay = (i % 3) * .45 + "s";
+  $("#lights").appendChild(l);
+}
+[[180,75],[150,120],[212,128],[125,200],[180,215],[240,205],[145,250],[230,255],[95,310],[160,320],[215,335],[290,365],[70,370],[130,375],[250,378]].forEach(([x, y], i) => {
+  const d = make("circle", { cx: x, cy: y, r: 4, fill: COL[i % 4], class: "twinkle" }, $("#tree"));
+  d.style.animationDelay = (i % 5) * .3 + "s";
+});
+
+// realistic fir: thousands of needles on drooping branches
+function fir(parent, cx, top, bottom, half) {
+  const shades = ["#0a2e3a", "#12505a", "#2a7a78", "#6fb5ad"];
+  const h = bottom - top, k = half / 165;
+  make("path", { d: `M${cx - 9 * k - 2} ${bottom - 20 * k}h${18 * k + 4}l3 ${55 * k}h-${18 * k + 10}z`, fill: "#5a3722" }, parent);
+  shades.forEach((color, layer) => {
+    let d = "";
+    for (let i = 0; i < 650; i++) {
+      const t = Math.sqrt(Math.random()), y = top + t * h;
+      const w = half * t * (.55 + .45 * ((t * 6) % 1));
+      const x = cx + (Math.random() * 2 - 1) * w, side = x < cx ? -1 : 1;
+      for (let j = 0; j < 4; j++) {
+        d += `M${x.toFixed(1)} ${y.toFixed(1)}l${(side * (3 + Math.random() * 13) * k).toFixed(1)} ${((Math.random() * 16 - 5) * k).toFixed(1)}`;
+      }
+    }
+    make("path", { d, stroke: color, "stroke-width": Math.max(.8, (2.6 - layer * .4) * k), "stroke-linecap": "round", fill: "none" }, parent);
+  });
+}
+const tree = $("#tree");
+const star = tree.querySelector("path");
+const leaves = make("g", {}, tree);
+tree.insertBefore(leaves, tree.firstChild);
+fir(leaves, 180, 24, 405, 172);
+tree.appendChild(star);
+function snowcaps(parent, cx, top, bottom, half) {
+  for (let tier = 1; tier <= 6; tier++) {
+    const t = tier / 6 - .012, y = top + t * (bottom - top), w = half * t * .93;
+    for (let i = 0; i < 34; i++) {
+      const u = Math.random() * 2 - 1;
+      make("ellipse", { cx: cx + u * w, cy: y - (1 - Math.abs(u)) * 14 * half / 170 + Math.random() * 4, rx: (3 + Math.random() * 7) * half / 170, ry: (1.5 + Math.random() * 2.5) * half / 170, fill: "#f4fbff", opacity: .92 }, parent);
+    }
+  }
+}
+snowcaps(leaves, 180, 24, 405, 172);
+const small = $("#ptree");
+fir(small, 308, 92, 310, 52);
+snowcaps(small, 308, 92, 310, 52);
+[[308,130],[294,175],[322,195],[282,235],[312,250],[335,275],[290,285]].forEach(([x, y], i) => {
+  make("circle", { cx: x, cy: y, r: 5, fill: COL[i % 3], class: "twinkle" }, small);
+});
+$("#open").onclick = () => { chime(); document.body.classList.add("opened"); go(0); };
+function burst(x, y, n) {
+  if (still) return;
+  for (let i = 0; i < n; i++) {
+    const d = document.createElement("i"), a = Math.random() * 6.3, r = 20 + Math.random() * n * 3;
+    d.style.cssText = `position:fixed;left:${x}px;top:${y}px;width:6px;height:6px;border-radius:50%;pointer-events:none;z-index:15;background:${COL[i % 4]};box-shadow:0 0 8px ${COL[i % 4]}`;
+    document.body.appendChild(d);
+    d.animate([{ transform: "none", opacity: 1 }, { transform: `translate(${Math.cos(a) * r}px,${Math.sin(a) * r + 30}px)`, opacity: 0 }], { duration: 1100, easing: "ease-out" }).onfinish = () => d.remove();
+  }
+}
+addEventListener("pointerdown", e => burst(e.clientX, e.clientY, 9));
+setInterval(() => { if ($("#s7").classList.contains("on")) burst(Math.random() * innerWidth, Math.random() * innerHeight * .6 + 40, 36); }, 600);
+
+</script>
+</body>
+</html>
